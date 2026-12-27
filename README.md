@@ -133,7 +133,32 @@ Copy-Item .env.example .env
 cp .env.example .env
 ```
 
-Edite o `.env` conforme o seu ambiente (ou passe as variáveis diretamente no JSON do seu cliente MCP):
+Edite o `.env` conforme o seu ambiente (ou passe as variáveis diretamente no JSON do seu cliente MCP).
+
+**Exemplo completo de arquivo `.env`:**
+
+```dotenv
+# Containers Docker da stack do ARTEX
+ARTEX_CONTAINER=artex
+ARTEX_DB_CONTAINER=artex_db
+
+# URL da interface web / API REST do ARTEX no host
+ARTEX_API_URL=http://127.0.0.1:10000
+
+# Credenciais do painel ARTEX (necessárias para rotas protegidas /api/*)
+ARTEX_API_USERNAME=seu_usuario
+ARTEX_API_PASSWORD=sua_senha_aqui
+
+# Comportamento, timeouts (em segundos) e limites para economia de tokens
+ARTEX_AUTO_UNPAUSE=false
+ARTEX_DEFAULT_TIMEOUT=3600
+ARTEX_MAX_TIMEOUT=3600
+ARTEX_HTTP_TIMEOUT=3600
+ARTEX_DB_TIMEOUT=3600
+ARTEX_PREVIEW_LINES=60
+ARTEX_PREVIEW_CHARS=4000
+ARTEX_OUTPUT_DIR=outputs
+```
 
 | Variável | Padrão | Descrição |
 | :--- | :--- | :--- |
